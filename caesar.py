@@ -1,13 +1,13 @@
 def caesar(text, shift):
-    result = ""
-    for char in text:
-        if char.isupper():
-            result += chr((ord(char)-ord('A')+ shift) % 26 + ord('A'))
-        elif char.islower():
-                result += chr((ord(char)-ord('a') + shift) % 26 + ord('a'))
+    result = []
+    for ch in text:
+        if "a" <= ch <= "z":
+            result.append(chr((ord(ch) - ord("a") + shift) % 26 + ord("a")))
+        elif "A" <= ch <= "Z":
+            result.append(chr((ord(ch) - ord("A") + shift) % 26 + ord("A")))
         else:
-            result += char
-    return result
-    
-    
+            result.append(ch)
+    return "".join(result)
+
+
 
