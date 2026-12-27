@@ -1,7 +1,7 @@
 def echo_number(number):
-    return "Thats the number you entered: " + str(number)
-a = float(input("User insert a:"))
-result = echo_number(a)
-print(result)
+    return f"Thats the number you entered {number}"
 
 
+if __name__ == "__main__":
+    num = int(input("Enter a number: "))
+    print(echo_number(num))
