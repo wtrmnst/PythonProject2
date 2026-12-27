@@ -1,5 +1,7 @@
 def greet(username):
-    return "Hello," + username
-a = input("User insert a:")
-result = greet(a)
-print(result)
+    return f"Hello, {username}"
+
+
+if __name__ == "__main__":
+    name = input("Enter your name: ")
+    print(greet(name))
