@@ -1,5 +1,7 @@
 def meters_to_centimeters(meters):
     return meters * 100
-a = float(input("User insert a:"))
-result = meters_to_centimeters(a)
-print('Distance in centimeters:', result)
+
+
+if __name__ == "__main__":
+    m = float(input("Enter distance in meters: "))
+    print(f"Distance in centimeters: {meters_to_centimeters(m)}")
