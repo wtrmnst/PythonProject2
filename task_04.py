@@ -4,9 +4,9 @@ def swap(a, b):
     a = a - b
     return a, b
 
-user_a = float(input("User insert a:"))
-user_b = float(input('User insert b:'))
 
-result_a, result_b = swap(user_a, user_b)
-print("Result a:", result_a)
-print("Result b:", result_b)
+if __name__ == "__main__":
+    x = int(input("Enter first number: "))
+    y = int(input("Enter second number: "))
+    x, y = swap(x, y)
+    print(x, y)
