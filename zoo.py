@@ -40,17 +40,14 @@ class Zoo:
 
     def add(self, animal):
         if not isinstance(animal, Animal):
-            raise ValueError("В зоопарк можно добавить только животных.")
+            raise TypeError("в зоопарк можно добавлять только Animal")
         self._animals.append(animal)
 
     def sounds(self):
-        return [f"{animal.name}: {animal.sound()}" for animal in self._animals]
+        return [animal.describe() for animal in self._animals]
 
     def total_food(self):
         return sum(animal.food_per_day() for animal in self._animals)
 
     def __len__(self):
         return len(self._animals)
-
-    def __repr__(self):
-        return f"Zoo(animals_count={len(self._animals)})"
