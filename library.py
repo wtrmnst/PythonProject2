@@ -1,7 +1,7 @@
 class Book:
     def __init__(self, title, author, isbn, year, pages):
         if pages <= 0:
-            raise ValueError("Число страниц должно быть положительным")
+            raise ValueError("количество страниц должно быть положительным")
         self.title = title
         self.author = author
         self.isbn = isbn
@@ -20,25 +20,29 @@ class Book:
 
     def borrow(self):
         if not self._is_available:
-            raise ValueError("Книга уже выдана.")
+            raise ValueError("книга уже выдана")
         self._is_available = False
 
     def give_back(self, pages_read):
         if self._is_available:
-            raise ValueError("Книга и так на полке.")
-        if pages_read < 0 or pages_read > self.pages:
-            raise ValueError("Некорректное число прочитанных страниц.")
-        self._is_available = True
+            raise ValueError("книга уже на полке")
+        if not (0 <= pages_read <= self.pages):
+            raise ValueError("некорректное число прочитанных страниц")
         self._last_read_pages = pages_read
+        self._is_available = True
 
     def __eq__(self, other):
-        return isinstance(other, Book) and self.isbn == other.isbn
+        if not isinstance(other, Book):
+            return NotImplemented
+        return self.isbn == other.isbn
 
     def __lt__(self, other):
+        if not isinstance(other, Book):
+            return NotImplemented
         return self.year < other.year
 
     def __repr__(self):
-        return f"Book('{self.title}', '{self.author}', '{self.isbn}', {self.year}, {self.pages})"
+        return f"Book({self.title!r}, {self.author!r}, {self.isbn!r}, {self.year}, {self.pages})"
 
 
 class Reader:
@@ -67,18 +71,14 @@ class Library:
     def lend(self, isbn, reader):
         book = self.find_by_isbn(isbn)
         if book is None:
-            raise KeyError("Книги с таким ISBN нет в фонде")
-        if not book.is_available:
-            raise ValueError("Книга уже выдана")
+            raise KeyError(f"книга с ISBN {isbn} не найдена")
         book.borrow()
         reader.books.append(book)
 
     def take_back(self, isbn, reader, pages_read):
         book = self.find_by_isbn(isbn)
         if book is None or book not in reader.books:
-            raise ValueError("У читателя нет этой книги")
-        if pages_read < 0 or pages_read > book.pages:
-            raise ValueError("Некорректное число прочитанных страниц")
+            raise ValueError("у читателя нет этой книги")
         book.give_back(pages_read)
         reader.books.remove(book)
         reader.pages_read += pages_read
@@ -89,7 +89,7 @@ class Library:
     def unfinished(self):
         return [
             book for book in self._books
-            if 0 < book.last_read_pages < book.pages
+            if book.is_available and 0 < book.last_read_pages < book.pages
         ]
 
     def __len__(self):
