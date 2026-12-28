@@ -1,7 +1,7 @@
 class Account:
     def __init__(self, number, owner, balance=0):
         if balance < 0:
-            raise ValueError("Начальный остаток не может быть отрицательным")
+            raise ValueError("начальный остаток не может быть отрицательным")
         self.number = number
         self.owner = owner
         self._balance = balance
@@ -12,18 +12,18 @@ class Account:
 
     def deposit(self, amount):
         if amount <= 0:
-            raise ValueError("Сумма должна быть положительной")
+            raise ValueError("сумма пополнения должна быть положительной")
         self._balance += amount
 
     def withdraw(self, amount):
         if amount <= 0:
-            raise ValueError("Сумма должна быть положительной")
+            raise ValueError("сумма снятия должна быть положительной")
         if amount > self._balance:
-            raise ValueError("Недостаточно средств")
+            raise ValueError("недостаточно средств")
         self._balance -= amount
 
     def __repr__(self):
-        return f"Account('{self.number}', '{self.owner}', {self._balance})"
+        return f"Account({self.number!r}, {self.owner!r}, {self._balance})"
 
 
 class SavingsAccount(Account):
@@ -35,7 +35,7 @@ class SavingsAccount(Account):
         self._balance += self._balance * self.rate
 
     def __repr__(self):
-        return f"SavingsAccount('{self.number}', '{self.owner}', {float(self._balance)}, {self.rate})"
+        return f"SavingsAccount({self.number!r}, {self.owner!r}, {self._balance}, {self.rate})"
 
 
 class CheckingAccount(Account):
@@ -45,10 +45,10 @@ class CheckingAccount(Account):
 
     def withdraw(self, amount):
         if amount <= 0:
-            raise ValueError("Сумма должна быть положительной")
+            raise ValueError("сумма снятия должна быть положительной")
         if self._balance - amount < -self.overdraft:
-            raise ValueError("Превышен овердрафт")
+            raise ValueError("превышен овердрафт")
         self._balance -= amount
 
     def __repr__(self):
-        return f"CheckingAccount('{self.number}', '{self.owner}', {self._balance}, {self.overdraft})"
+        return f"CheckingAccount({self.number!r}, {self.owner!r}, {self._balance}, {self.overdraft})"
